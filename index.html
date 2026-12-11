@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptLint — lint your AI agent prompts</title>
+<meta name="description" content="A deterministic, offline linter for AI agent and system prompts. 15 rules, instant score, one-click fixes, before/after diff.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true">&gt;_</span>
+    <div><h1>PromptLint</h1><p>Lint your AI agent prompts — before your agent does.</p></div>
+  </div>
+  <p class="badge">100% offline · zero dependencies · deterministic</p>
+</header>
+
+<main class="layout">
+  <section class="panel editor" aria-labelledby="editor-h">
+    <div class="panel-head">
+      <h2 id="editor-h">Your prompt</h2>
+      <div class="samples" role="group" aria-label="Load a sample prompt">
+        <span>Try:</span>
+        <button type="button" data-sample="bad">Bad</button>
+        <button type="button" data-sample="ok">Okay</button>
+        <button type="button" data-sample="great">Great</button>
+      </div>
+    </div>
+    <label class="sr-only" for="prompt">Prompt text</label>
+    <textarea id="prompt" rows="16" spellcheck="false"
+      placeholder="Paste a system prompt or agent instruction here…&#10;&#10;PromptLint checks role, goal, output format, constraints, vagueness, examples, failure handling, contradictions, audience, success criteria and unsafe phrasing — instantly, in your browser. Nothing leaves this page."></textarea>
+    <div class="editor-foot">
+      <p id="stats" class="stats">0 words · 0 characters · 0 lines</p>
+      <div class="actions">
+        <button type="button" id="apply-all" class="primary">Apply all fixes</button>
+        <button type="button" id="toggle-diff" aria-pressed="false">Before / after</button>
+        <button type="button" id="copy">Copy improved</button>
+        <button type="button" id="download">Download .md</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+    </div>
+    <div id="diff-wrap" hidden>
+      <h3>Before / after diff</h3>
+      <div id="diff" class="diff" aria-label="Diff between original and improved prompt"></div>
+    </div>
+    <div class="history">
+      <h3>History <span class="hint">(this browser only)</span></h3>
+      <ul id="history-list"></ul>
+      <button type="button" id="history-clear" class="linklike">Clear history</button>
+    </div>
+  </section>
+
+  <section class="panel results" aria-labelledby="results-h">
+    <h2 id="results-h" class="sr-only">Lint results</h2>
+    <div class="score-row">
+      <div class="score-ring" id="score-ring" role="img" aria-label="Score">
+        <span id="score-num">–</span><span id="score-grade"></span>
+      </div>
+      <div class="score-meta">
+        <p id="score-label">Paste a prompt to start linting.</p>
+        <p id="score-sub" class="hint">15 deterministic rules. Same input, same score — every time.</p>
+      </div>
+    </div>
+    <div id="categories" aria-label="Category breakdown"></div>
+    <p id="findings-count" class="findings-count" aria-live="polite"></p>
+    <ul id="findings" class="findings"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>PromptLint runs entirely in your browser — your prompts are never uploaded.
+     Built for GenHacks · Track: AI, Agentic Systems, Cybersecurity, and Dev Tools.</p>
+</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
